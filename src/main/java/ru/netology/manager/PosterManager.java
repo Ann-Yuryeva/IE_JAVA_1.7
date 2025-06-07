@@ -1,4 +1,6 @@
-package ru.netology;
+package ru.netology.manager;
+
+import ru.netology.domain.Film;
 
 public class PosterManager {
     private int limit;
@@ -19,20 +21,33 @@ public class PosterManager {
             tmp[i] = films[i];
         }
         tmp[tmp.length - 1] = film;
-        // int lastIndex = tmp.length - 1;
-        // tmp [lastIndex] = film;
         films = tmp;
     }
+//
+//    public Film[] getLast() {
+//        int resultLength = Math.min(films.length, limit);
+//        Film[] result = new Film[resultLength];
+//
+//        for (int i = 0; i < resultLength; i++) {
+//            result[i] = films[films.length - 1 - i];
+//        }
+//        return result;
+//    }
+//}
 
-    public Film[] getAll() {
-        Film[] result = new Film[films.length]; {
-            for (int i = 0; i < result.length; i++) {
-                int index = films.length - i - 1;
-                result[i] = films[index];
-            }
-            return result;
+    public Film[] getLast() {
+        int resultLength;
+        if (films.length < limit) {
+            resultLength = films.length;
+        } else {
+            resultLength = limit;
         }
+
+        Film[] result = new Film[resultLength];
+        for (int i = 0; i < resultLength; i++) {
+            result[i] = films[films.length - 1 - i];
+        }
+        return result;
     }
 }
-
 
